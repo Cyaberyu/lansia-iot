@@ -1,0 +1,229 @@
+{
+  "__meta": {
+    "project": "LanSia IoT",
+    "version": "1.0.0",
+    "convention": "Flat snake_case JSON \u2014 shared contract for ESP32 firmware, Web Dashboard, and future Mobile App",
+    "device_id_default": "wearable_01"
+  },
+  "rtdb_schema": {
+    "devices": {
+      "wearable_01": {
+        "presence": {
+          "connected": true,
+          "last_seen_ms": 1766222520000,
+          "disconnect_reason": "none"
+        },
+        "live": {
+          "seq": 1042,
+          "ts_ms": 1766222520000,
+          "uptime_ms": 482150,
+          "device_state": "MONITORING",
+          "sensor_type": "BNO055",
+          "acc_g": 1.02,
+          "linear_acc_g": 0.08,
+          "pitch": 4.2,
+          "roll": -1.8,
+          "yaw": 142.5,
+          "qw": 0.9621,
+          "qx": 0.0365,
+          "qy": -0.0157,
+          "qz": 0.2698,
+          "calib_sys": 3,
+          "calib_gyro": 3,
+          "calib_accel": 2,
+          "calib_mag": 3,
+          "batt_pct": 84,
+          "batt_v": 4.02,
+          "wifi_rssi": -61,
+          "buzzer_on": false,
+          "countdown_rem_s": 0,
+          "last_button": "NONE",
+          "offline_pending_count": 0,
+          "fw_version": "1.0.0",
+          "ip_addr": "192.168.1.42"
+        },
+        "commands": {
+          "cmd_1766222535120": {
+            "cmd_id": "cmd_1766222535120",
+            "type": "FIND_ME_BUZZER",
+            "issued_ts_ms": 1766222535120,
+            "issued_by": "web_dashboard",
+            "buzzer_target": true,
+            "acc_threshold_g": null,
+            "tilt_threshold_deg": null,
+            "countdown_sec": null
+          },
+          "cmd_1766222590400": {
+            "cmd_id": "cmd_1766222590400",
+            "type": "SET_THRESHOLD",
+            "issued_ts_ms": 1766222590400,
+            "issued_by": "web_dashboard",
+            "buzzer_target": null,
+            "acc_threshold_g": 2.5,
+            "tilt_threshold_deg": 60,
+            "countdown_sec": 15
+          },
+          "ping_1766222610100": {
+            "cmd_id": "ping_1766222610100",
+            "type": "PING",
+            "issued_ts_ms": 1766222610100,
+            "issued_by": "web_connection_ping",
+            "buzzer_target": null,
+            "acc_threshold_g": null,
+            "tilt_threshold_deg": null,
+            "countdown_sec": null
+          },
+          "cmd_ota_1766222650000": {
+            "cmd_id": "cmd_ota_1766222650000",
+            "type": "OTA_UPDATE",
+            "issued_ts_ms": 1766222650000,
+            "issued_by": "web_dashboard_ota",
+            "buzzer_target": null,
+            "acc_threshold_g": null,
+            "tilt_threshold_deg": null,
+            "countdown_sec": null,
+            "ota_url": "https://firebasestorage.googleapis.com/v0/b/example/o/firmware.bin?alt=media"
+          }
+        },
+        "ack": {
+          "cmd_1766222535120": {
+            "cmd_id": "cmd_1766222535120",
+            "type": "FIND_ME_BUZZER",
+            "status": "CONFIRMED",
+            "applied_ts_ms": 1766222535310,
+            "eeprom_saved": false,
+            "error_msg": ""
+          },
+          "cmd_1766222590400": {
+            "cmd_id": "cmd_1766222590400",
+            "type": "SET_THRESHOLD",
+            "status": "CONFIRMED",
+            "applied_ts_ms": 1766222590645,
+            "eeprom_saved": true,
+            "error_msg": ""
+          },
+          "ping_1766222610100": {
+            "cmd_id": "ping_1766222610100",
+            "type": "PING",
+            "status": "CONFIRMED",
+            "applied_ts_ms": 1766222610240,
+            "eeprom_saved": false,
+            "error_msg": ""
+          },
+          "cmd_ota_1766222650000": {
+            "cmd_id": "cmd_ota_1766222650000",
+            "type": "OTA_UPDATE",
+            "status": "OTA_STARTED",
+            "applied_ts_ms": 1766222650290,
+            "eeprom_saved": false,
+            "error_msg": ""
+          }
+        },
+        "history": {
+          "-O9xK2a1b3c4d5e6": {
+            "seq": 1041,
+            "ts_ms": 1766222515000,
+            "device_state": "FALL_ALERT",
+            "acc_g": 3.42,
+            "linear_acc_g": 2.41,
+            "pitch": 78.6,
+            "roll": 14.2,
+            "yaw": 148.1,
+            "batt_pct": 84,
+            "wifi_rssi": -62,
+            "offline_sync": false
+          }
+        }
+      }
+    }
+  },
+  "firestore_schema": {
+    "device_configs": {
+      "wearable_01": {
+        "device_id": "wearable_01",
+        "device_name": "LanSia IoT #01",
+        "acc_threshold_g": 2.5,
+        "tilt_threshold_deg": 60,
+        "countdown_sec": 15,
+        "stale_after_ms": 5000,
+        "offline_after_ms": 15000,
+        "active_ai_model_id": "default-mlp-v1",
+        "active_ai_model_name": "Default BNO055 MLP v1",
+        "active_ai_f1_score": 0.94,
+        "updated_at_ms": 1766222590645
+      }
+    },
+    "ai_anomaly_logs": {
+      "log_1766222515800": {
+        "log_id": "log_1766222515800",
+        "device_id": "wearable_01",
+        "ts_ms": 1766222515800,
+        "event_type": "FALL_ALERT",
+        "ai_label": "FALL",
+        "ai_confidence": 94.6,
+        "ai_reason": "Peak 3.42g + Tilt 78.6 deg + Stillness 2.4s",
+        "ai_inference_ms": 1.8,
+        "ai_model_version": "custom-mlp-20261220",
+        "peak_acc_g": 3.42,
+        "max_linear_acc_g": 2.41,
+        "max_tilt_deg": 78.6,
+        "delta_pitch_deg": 72.1,
+        "delta_roll_deg": 18.4,
+        "post_impact_stillness_s": 2.4,
+        "batt_pct": 84,
+        "wifi_rssi": -62,
+        "offline_sync": false,
+        "acknowledged": false,
+        "acknowledged_at_ms": null
+      }
+    },
+    "qos_benchmarks": {
+      "qos_1766223000000": {
+        "run_id": "qos_1766223000000",
+        "device_id": "wearable_01",
+        "scenario": "A_DEKAT_STABIL",
+        "sample_count": 30,
+        "avg_delay_ms": 142.5,
+        "jitter_ms": 18.4,
+        "packet_loss_pct": 0.0,
+        "throughput_bps": 2480.0,
+        "created_at_ms": 1766223000000
+      }
+    }
+  },
+  "enums_reference": {
+    "device_state": [
+      "MONITORING",
+      "PRE_ALARM_15S",
+      "FALL_ALERT",
+      "SOS_MANUAL",
+      "CANCELLED"
+    ],
+    "command_type": [
+      "FIND_ME_BUZZER",
+      "ACK_RESET_ALERT",
+      "SET_THRESHOLD",
+      "PING",
+      "OTA_UPDATE"
+    ],
+    "ack_status": [
+      "CONFIRMED",
+      "OTA_STARTED",
+      "REJECTED",
+      "ERROR"
+    ],
+    "ai_label": [
+      "NORMAL",
+      "FALSE_ALARM",
+      "FALL",
+      "SOS_MANUAL"
+    ],
+    "event_type": [
+      "FALL_ALERT",
+      "SOS_MANUAL",
+      "FALSE_ALARM",
+      "CANCELLED",
+      "EEPROM_SYNC"
+    ]
+  }
+}

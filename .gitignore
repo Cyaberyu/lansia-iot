@@ -1,0 +1,70 @@
+# ============================================================================
+# LanSia IoT — Hardened .gitignore (Web + Firmware ESP32 + Flutter + 3D CAD)
+# ============================================================================
+
+# Secrets & Credentials (WAJIB DIABAIKAN)
+.env
+.env.*
+!.env.example
+.firebaserc
+.firebase/
+**/secrets.h
+**/google-services.json
+**/GoogleService-Info.plist
+**/local.properties
+**/key.properties
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+
+# Internal agent / prompt files
+.agents/
+.agent/
+PROMPTS_ANTIGRAVITY_4_FASE.md
+
+# Web Dashboard (Node / Vite)
+node_modules/
+.pnp
+.pnp.js
+dist/
+dist-ssr/
+*.local
+
+# Firmware ESP32 (PlatformIO)
+FIRMWARE/**/.pio/
+FIRMWARE/**/.vscode/
+
+# Mobile App (Flutter / Android Gradle)
+MOBILE/**/.dart_tool/
+MOBILE/**/.flutter-plugins-dependencies
+MOBILE/**/.pub-cache/
+MOBILE/**/.pub/
+MOBILE/**/build/
+MOBILE/**/coverage/
+MOBILE/**/.idea/
+MOBILE/**/.agents/
+MOBILE/**/android/.gradle/
+MOBILE/**/android/app/debug/
+MOBILE/**/android/app/profile/
+MOBILE/**/android/app/release/
+MOBILE/**/*.iml
+
+# 3D CAD Heavy Export Binaries (kode Python CAD & preview PNG tetap disertakan)
+CASING/__pycache__/
+CASING/*.zip
+CASING/output_step/
+CASING/output_stl/
+CASING/output_bambu_a1_petg/
+
+# Python / OS / Editor Clutter
+__pycache__/
+*.py[cod]
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.sw?

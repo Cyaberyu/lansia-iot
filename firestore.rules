@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catatan: Untuk demo Tubes tanpa multi-user auth, akses dibatasi dengan validasi skema & ukuran payload.
+    // Untuk produksi penuh, tambahkan `request.auth != null`.
+
+    match /device_configs/{deviceId} {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasAll([
+          'device_id', 'acc_threshold_g', 'tilt_threshold_deg', 'countdown_sec', 'updated_at_ms'
+        ])
+        && request.resource.data.acc_threshold_g is number
+        && request.resource.data.acc_threshold_g >= 1.2
+        && request.resource.data.acc_threshold_g <= 6.0
+        && request.resource.data.tilt_threshold_deg is number
+        && request.resource.data.tilt_threshold_deg >= 30
+        && request.resource.data.tilt_threshold_deg <= 85
+        && request.resource.data.countdown_sec is int
+        && request.resource.data.countdown_sec >= 5
+        && request.resource.data.countdown_sec <= 60;
+    }
+
+    match /ai_anomaly_logs/{logId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.keys().hasAll([
+          'log_id', 'device_id', 'ts_ms', 'event_type', 'ai_label', 'ai_confidence'
+        ])
+        && request.resource.data.ai_confidence is number
+        && request.resource.data.ai_confidence >= 0
+        && request.resource.data.ai_confidence <= 100
+        && request.resource.data.keys().size() <= 25;
+      allow delete: if false;
+    }
+
+    match /qos_benchmarks/{runId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll([
+          'run_id', 'device_id', 'scenario', 'sample_count',
+          'avg_delay_ms', 'jitter_ms', 'packet_loss_pct', 'throughput_bps', 'created_at_ms'
+        ])
+        && request.resource.data.sample_count is int
+        && request.resource.data.sample_count > 0
+        && request.resource.data.sample_count <= 200;
+      allow update, delete: if false;
+    }
+  }
+}

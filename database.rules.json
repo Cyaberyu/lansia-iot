@@ -1,0 +1,50 @@
+{
+  "rules": {
+    "devices": {
+      ".read": true,
+      "$deviceId": {
+        ".read": true,
+        "config": {
+          ".write": true,
+          ".validate": "newData.hasChild('updated_at_ms') && newData.child('updated_at_ms').isNumber()"
+        },
+        "presence": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['connected', 'last_seen_ms']) && newData.child('connected').isBoolean() && newData.child('last_seen_ms').isNumber()"
+        },
+        "live": {
+          ".write": true,
+          ".validate": "newData.hasChildren(['seq', 'ts_ms', 'device_state', 'acc_g', 'pitch', 'roll', 'yaw']) && newData.child('seq').isNumber() && newData.child('acc_g').isNumber()"
+        },
+        "commands": {
+          "$cmdId": {
+            ".write": true,
+            ".validate": "!newData.exists() || (newData.hasChildren(['cmd_id', 'type', 'issued_ts_ms']) && newData.child('type').isString())"
+          }
+        },
+        "ack": {
+          "$cmdId": {
+            ".write": true,
+            ".validate": "!newData.exists() || (newData.hasChildren(['cmd_id', 'type', 'status', 'applied_ts_ms']) && newData.child('status').isString())"
+          }
+        },
+        "history": {
+          ".indexOn": [
+            "ts_ms",
+            "seq"
+          ],
+          "$pushId": {
+            ".write": true,
+            ".validate": "newData.hasChildren(['seq', 'ts_ms', 'device_state', 'acc_g']) && newData.child('ts_ms').isNumber()"
+          }
+        }
+      }
+    },
+    "web_clients": {
+      "$sessionId": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
